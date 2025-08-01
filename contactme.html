@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      background-color: #f0f0f0;
+    }
+
+    /* Button Styling */
+    .open-popup-btn {
+      display: inline-block;
+      margin-top: 100px;
+      padding: 12px 24px;
+      background-color: #007bff;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    /* Hidden Checkbox */
+    #popup-toggle {
+      display: none;
+    }
+
+    /* Popup Overlay */
+    .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      visibility: hidden;
+      opacity: 0;
+      transition: visibility 0s, opacity 0.3s;
+      z-index: 999;
+    }
+
+    /* Popup Box */
+    .popup-box {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: white;
+      padding: 30px;
+      border-radius: 8px;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      z-index: 1000;
+    }
+
+    /* Form Styling */
+    .popup-box input, .popup-box textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .popup-box button {
+      background-color: #28a745;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Close Button */
+    .close-popup {
+      display: inline-block;
+      margin-top: 10px;
+      color: #555;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Show popup when checkbox is checked */
+    #popup-toggle:checked ~ .popup-overlay {
+      visibility: visible;
+      opacity: 1;
+    }
+    </style>
+</head>
+<body>
+     <input type="checkbox" id="popup-toggle">
+
+  <!-- Label acts as the button -->
+  <label for="popup-toggle" class="open-popup-btn">Contact Me</label>
+
+  <!-- Popup content -->
+  <div class="popup-overlay">
+    <div class="popup-box">
+      <h2>Contact Me</h2>
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="4" placeholder="Your Message" required></textarea>
+        <button type="submit">Send</button>
+      </form>
+      <!-- Close label -->
+      <label for="popup-toggle" class="close-popup">Close</label>
+    </div>
+  </div>
+</body>
+</html>
